@@ -1,13 +1,324 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NexaChat</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#ece5dd;
+}
+
+.header{
+background:#25D366;
+color:white;
+padding:15px;
+font-size:28px;
+font-weight:bold;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.search{
+padding:10px;
+background:white;
+}
+
+.search input{
+width:100%;
+padding:12px;
+border-radius:25px;
+border:none;
+background:#f1f1f1;
+}
+
+.tabs{
+display:flex;
+gap:10px;
+padding:10px;
+background:white;
+overflow:auto;
+}
+
+.tab{
+padding:8px 15px;
+border:1px solid #ddd;
+border-radius:20px;
+}
+
+.contact{
+display:flex;
+align-items:center;
+padding:12px;
+background:white;
+border-bottom:1px solid #ddd;
+cursor:pointer;
+}
+
+.avatar{
+width:50px;
+height:50px;
+border-radius:50%;
+background:#25D366;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+margin-right:10px;
+}
+
+.contact-info{
+flex:1;
+}
+
+.time{
+font-size:12px;
+color:gray;
+}
+
+.chatScreen{
+display:none;
+height:100vh;
+flex-direction:column;
+background:url("https://i.imgur.com/W5D6M4B.png");
+background-size:cover;
+}
+
+.chatHeader{
+background:#25D366;
+color:white;
+padding:10px;
+display:flex;
+align-items:center;
+}
+
+.chatMessages{
+flex:1;
+padding:10px;
+overflow:auto;
+}
+
+.msg{
+background:white;
+padding:10px;
+margin:5px;
+border-radius:10px;
+max-width:70%;
+}
+
+.me{
+margin-left:auto;
+background:#DCF8C6;
+}
+
+.inputArea{
+display:flex;
+padding:10px;
+background:white;
+}
+
+.inputArea input{
+flex:1;
+padding:10px;
+}
+
+.inputArea button{
+padding:10px;
+margin-left:5px;
+}
+
+.bottomBar{
+position:fixed;
+bottom:0;
+width:100%;
+background:white;
+display:flex;
+justify-content:space-around;
+padding:10px;
+border-top:1px solid #ddd;
+}
+
+.greenBox{
+position:fixed;
+bottom:70px;
+right:20px;
+width:60px;
+height:60px;
+background:#25D366;
+border-radius:50%;
+color:white;
+font-size:30px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+}
+
+.menu{
+display:none;
+position:fixed;
+bottom:140px;
+right:20px;
+background:white;
+padding:10px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+.menu div{
+padding:8px;
+}
+</style>
 </head>
+
 <body>
 
-<h1>Welcome to NexaChat</h1>
-<p>My messaging app is coming soon.</p>
+<div id="home">
+
+<div class="header">
+NexaChat
+<span>🤖</span>
+</div>
+
+<div class="search">
+<input placeholder="Ask AI or Search">
+</div>
+
+<div class="tabs">
+<div class="tab">All</div>
+<div class="tab">Unread</div>
+<div class="tab">Favorites</div>
+<div class="tab">Groups</div>
+</div>
+
+<div class="contact" onclick="openChat('Kelly','+234 902 865 8347')">
+<div class="avatar">K</div>
+<div class="contact-info">
+<b>Kelly</b><br>
+<small>I don't want to lose u</small>
+</div>
+<div class="time">3:10 PM</div>
+</div>
+
+<div class="contact" onclick="openChat('John','+234 812 401 3385')">
+<div class="avatar">J</div>
+<div class="contact-info">
+<b>John</b><br>
+<small>Hello bro</small>
+</div>
+<div class="time">2:45 PM</div>
+</div>
+
+<div class="contact" onclick="openChat('Dad','+234 806 888 1919')">
+<div class="avatar">D</div>
+<div class="contact-info">
+<b>Dad</b><br>
+<small>How are you?</small>
+</div>
+<div class="time">1:30 PM</div>
+</div>
+
+<div class="contact" onclick="openChat('Praise','+234 810 925 6395')">
+<div class="avatar">P</div>
+<div class="contact-info">
+<b>Praise</b><br>
+<small>Good morning</small>
+</div>
+<div class="time">10:00 AM</div>
+</div>
+
+<div class="greenBox" onclick="toggleMenu()">+</div>
+
+<div class="menu" id="menu">
+<div>🤖 AI Chat</div>
+<div>👥 New Group</div>
+<div>📢 New Broadcast</div>
+<div>📇 Contacts</div>
+<div>⚙ Settings</div>
+<div>📨 Invite Friend</div>
+</div>
+
+<div class="bottomBar">
+<div>💬 Chats</div>
+<div>🟢 Status</div>
+<div>📞 Calls</div>
+</div>
+
+</div>
+
+<div id="chat" class="chatScreen">
+
+<div class="chatHeader">
+<button onclick="back()">⬅</button>
+<div style="margin-left:10px">
+<div id="chatName"></div>
+<small id="chatNumber">online</small>
+</div>
+</div>
+
+<div class="chatMessages" id="messages"></div>
+
+<div class="inputArea">
+<button>📎</button>
+<button>📷</button>
+<button>🎤</button>
+<input id="msgInput" placeholder="Type message">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<script>
+let currentChat="";
+
+function openChat(name,number){
+currentChat=name;
+document.getElementById("home").style.display="none";
+document.getElementById("chat").style.display="flex";
+
+document.getElementById("chatName").innerText=name;
+document.getElementById("chatNumber").innerText=number+" • online";
+}
+
+function back(){
+document.getElementById("home").style.display="block";
+document.getElementById("chat").style.display="none";
+}
+
+function sendMessage(){
+let input=document.getElementById("msgInput");
+
+if(input.value=="") return;
+
+let time=new Date().toLocaleTimeString([],{
+hour:'2-digit',
+minute:'2-digit'
+});
+
+document.getElementById("messages").innerHTML+=
+"<div class='msg me'>"+
+input.value+
+"<br><small>"+time+" ✓✓</small></div>";
+
+input.value="";
+}
+
+function toggleMenu(){
+let m=document.getElementById("menu");
+
+if(m.style.display=="block"){
+m.style.display="none";
+}else{
+m.style.display="block";
+}
+}
+</script>
 
 </body>
-</html>
+ </html>
  
